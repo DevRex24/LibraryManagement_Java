@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h1>Library Management System</h1>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-books"></i>
+                        <span id="totalBooks">0</span>
+                        <label>Total Books</label>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-hand-holding"></i>
+                        <span id="borrowedBooks">0</span>
+                        <label>Borrowed</label>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="availableBooks">0</span>
+                        <label>Available</label>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Add Book Section -->
+            <section class="add-book-section">
+                <div class="card">
+                    <h2><i class="fas fa-plus-circle"></i> Add New Book</h2>
+                    <form id="addBookForm" class="add-book-form">
+                        <div class="form-group">
+                            <input type="text" id="bookTitle" placeholder="Enter book title" required>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Book
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Books Display Section -->
+            <section class="books-section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-list"></i> Book Collection</h2>
+                        <div class="search-filter">
+                            <input type="text" id="searchBooks" placeholder="Search books...">
+                            <select id="filterStatus">
+                                <option value="all">All Books</option>
+                                <option value="available">Available Only</option>
+                                <option value="borrowed">Borrowed Only</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="books-grid" id="booksGrid">
+                        <!-- Books will be dynamically added here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Modal for Book Details -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Details</h2>
+            <div id="bookDetails"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
